@@ -1,14 +1,14 @@
 # Current Jellyfin setup
 
-This document records the **current** working setup, targeting Jellyfin 12.2.0. It is intentionally not a migration history. Installed versions and details are in [plugins.md](plugins.md).
+This document records the **current** working setup, targeting Jellyfin 12.4.0. It is intentionally not a migration history. Installed versions and details are in [plugins.md](plugins.md).
 
 ## Server and plugin setup
 
-- Jellyfin Docker image: `jellyfin/jellyfin:12.2`.
+- Jellyfin Docker image: `jellyfin/jellyfin:12.4`.
 - Official stable plugin repository: `https://repo.jellyfin.org/files/plugin/manifest.json`.
-- SmartLists **12.0.3.0** stable produces the four custom SmartLists collections.
-- JavaScript Injector **4.0.0.0** runs the Home customization entries.
-- Media Cleaner **3.7.1.120000** is the locally built [itsmeares active-playback fork](https://github.com/itsmeares/jellyfin-plugin-media-cleaner/tree/feature/active-playback-leaving-soon); the upstream 3.7.0 build is not the installed one.
+- SmartLists **12.3.1.0** stable produces the four custom SmartLists collections.
+- JavaScript Injector **4.2.0.0** runs the Home customization entries.
+- Media Cleaner **3.8.0.120000** handles Leaving Soon and cleanup.
 
 ## Custom CSS
 
@@ -17,6 +17,7 @@ This document records the **current** working setup, targeting Jellyfin 12.2.0. 
 1. Official upstream Abyss **`v1.2.3`** pinned CDN import for Jellyfin 12.
 2. Media Bar Enhanced iPad landscape layout adjustment.
 3. Extra Home spacing below the custom Studios section.
+4. Movie page poster scrolls with the page (Abyss pins it to the screen on desktop and TV).
 
 Abyss Spotlight and Abyss section reordering are disabled because Media Bar Enhanced and the Injector scripts own the Home layout. The old temporary Abyss-JF12 CSS fork is not in use.
 
@@ -35,8 +36,8 @@ The Leaving Soon Home poster shows a small **English** countdown badge (for exam
 1. An admin manually assigns the exact Jellyfin metadata tag `leaving-soon` to a film or to a series itself. There is no automatic content-selection rule beyond that tag.
 2. Media Cleaner has a tagged movie cleanup rule (added-age trigger 0) and a tagged episode rule (added-age trigger 0) with **whole-series deletion** when all episodes match. Unrelated content must not be selected.
 3. Leaving Soon notice period is **14 days**; the publication/refresh job adds matching titles to the Leaving Soon collection. Publication is not deletion, and users retain their playback progress.
-4. The active-playback fork checks current playback sessions rather than saved progress. A live stream can temporarily block destructive cleanup even after the notice window ends.
-5. **At the time of this snapshot, the destructive `Media Cleaner cleanup` scheduled-task daily trigger remains removed.** Thus 14-day notices and the Home badges work, but automated file deletion is **not enabled**. The refresh trigger remains scheduled. Restore the deletion trigger only by deliberate choice after reviewing safety.
+4. Whether the installed build still skips items being played has not been checked.
+5. The `Media Cleaner cleanup` scheduled task has a **daily trigger at 04:00 UTC and it is enabled**: matching files can be deleted. Review the rules before changing tags.
 
 Keep the plugin's `MediaCleaner.xml` settings and `state-v1.db` notice/protection database when maintaining or reinstalling. Both files contain server-specific settings/state and are **not included** in this repository. A pre-fork backup was made before deployment.
 

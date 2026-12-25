@@ -13,6 +13,7 @@ The Home customisation stack is handled by the four numbered entries below. `not
 | 3 | `02 - SmartLists Home` | [`02-smartlists-home.js`](02-smartlists-home.js) | Renders four SmartLists rows plus Media Cleaner's Leaving Soon collection, including English deadline badges |
 | 4 | `03 - Provider Libraries` | [`03-home-hubs.js`](03-home-hubs.js) | Adds Streaming Services and Studios hubs, including their browsing modals |
 | 5 | `04 - Up Next Artwork` | [`04-up-next-artwork.js`](04-up-next-artwork.js) | Adds episode artwork and Abyss styling to Jellyfin's stock Up Next dialog while preserving its countdown, autoplay, Start Now, and Hide behavior |
+| 6 | `Media Cleaner — Leaving Soon item menu` | [`leaving-soon-item-menu.js`](leaving-soon-item-menu.js) | Loads Media Cleaner's Leaving Soon entry in the item menu |
 
 `03 - Provider Libraries` is the old name of the Injector entry. The script itself has since grown into the Home Hubs implementation, but keeping the entry name documented makes it easier to match this repository against the running server.
 
@@ -36,4 +37,4 @@ GET /MediaCleaner/LeavingSoon/Collections/{collectionId}/Cards
 
 The API provides `DeleteAfterUtc` and notice status. If the endpoint fails, the script leaves the badge off rather than inventing a deadline. Jellyfin's poster cards must remain `position: absolute` (verified in the browser); changing the image container to `position: relative` collapses the posters to height 0.
 
-The installed fork is [Media Cleaner 3.7.1.120000](https://github.com/itsmeares/jellyfin-plugin-media-cleaner/tree/feature/active-playback-leaving-soon) for Jellyfin 12. The daily destructive cleanup trigger is currently disabled; see [setup details](../docs/setup.md).
+The installed version is Media Cleaner 3.8.0.120000. Its daily cleanup trigger is enabled; see [setup details](../docs/setup.md).
