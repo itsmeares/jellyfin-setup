@@ -36,7 +36,7 @@ The Leaving Soon Home poster shows a small **English** countdown badge (for exam
 1. An admin manually assigns the exact Jellyfin metadata tag `leaving-soon` to a film or to a series itself. There is no automatic content-selection rule beyond that tag.
 2. Media Cleaner has a tagged movie cleanup rule (added-age trigger 0) and a tagged episode rule (added-age trigger 0) with **whole-series deletion** when all episodes match. Unrelated content must not be selected.
 3. Leaving Soon notice period is **14 days**; the publication/refresh job adds matching titles to the Leaving Soon collection. Publication is not deletion, and users retain their playback progress.
-4. Whether the installed build still skips items being played has not been checked.
+4. The installed build has no reference to Jellyfin playback sessions, so the fork protection against deleting something while it is being played appears to be missing.
 5. The `Media Cleaner cleanup` scheduled task has a **daily trigger at 04:00 UTC and it is enabled**: matching files can be deleted. Review the rules before changing tags.
 
 Keep the plugin's `MediaCleaner.xml` settings and `state-v1.db` notice/protection database when maintaining or reinstalling. Both files contain server-specific settings/state and are **not included** in this repository. A pre-fork backup was made before deployment.

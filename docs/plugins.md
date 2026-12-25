@@ -32,7 +32,7 @@ Versions read from the running Jellyfin 12.4.0 server in December 2026.
 
 The user manually applies exact metadata tag `leaving-soon` to a **movie** or the **series-level** record. Two configured deletion rules use that tag: movies, and episodes with **complete series** deletion scope. The Leaving Soon notice is **14 days**. The plugin publishes a Leaving Soon collection, and the `02 - SmartLists Home` Injector script reads its actual `DeleteAfterUtc` values to display English poster badges.
 
-Whether this build still skips items that are being played (the fork did) has not been checked.
+The installed build has no reference to Jellyfin playback sessions, so the fork protection against deleting something while it is being played appears to be missing.
 
 **Current safety state:** The `Media Cleaner cleanup` scheduled task has a **daily trigger at 04:00 UTC and it is enabled**: matching files can be deleted. Review the rules before changing tags. Manual tagging is the only intended selection method.
 
