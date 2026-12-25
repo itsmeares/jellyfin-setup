@@ -16,3 +16,15 @@
 #rs-studio-hubs {
     padding-bottom: 6rem !important;
 }
+
+/* Movie page: stop Abyss pinning the poster to the screen, so it scrolls with the page */
+.layout-desktop .detailPagePrimaryContainer,
+.layout-tv .detailPagePrimaryContainer {
+    position: static !important;
+}
+
+.layout-desktop .detailImageContainer .card,
+.layout-tv .detailImageContainer .card {
+    position: absolute !important;
+    top: 15vh !important;
+}
