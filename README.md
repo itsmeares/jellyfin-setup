@@ -1,3 +1,5 @@
+This setup moved to [itsmeares/homelab](https://github.com/itsmeares/homelab/tree/main/apps/jellyfin). This repo is no longer updated.
+
 # jellyfin-setup
 
 Sanitized, versioned record of the **running Jellyfin 12.4** frontend setup. This repository documents the effective CSS, JavaScript Injector scripts, SmartLists definitions, and plugin versions. It is not a backup of Jellyfin's `/config` directory.
